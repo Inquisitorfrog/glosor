@@ -1,0 +1,2 @@
+# glosor
+Svensk --> Dansk glosor
