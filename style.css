@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f2;
+  --kort: #ffffff;
+  --text: #1c1a19;
+  --dov: #6b6662;
+  --linje: #e4dfda;
+  --rod: #c60c30;
+  --rod-text: #ffffff;
+  --ratt: #1f7a4a;
+  --ratt-bg: #e3f3e9;
+  --fel: #b3261e;
+  --fel-bg: #fbe7e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141212;
+    --kort: #1f1c1c;
+    --text: #f3efec;
+    --dov: #a39d98;
+    --linje: #34302e;
+    --rod: #e0234a;
+    --ratt: #6fd39b;
+    --ratt-bg: #16301f;
+    --fel: #ff8a80;
+    --fel-bg: #3a1b19;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100dvh;
+}
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+}
+[hidden] { display: none !important; }
+
+h1 { font-size: 40px; line-height: 1.05; margin: 0; }
+h2 { font-size: 15px; font-weight: 600; color: var(--dov); margin: 28px 0 10px; }
+.top { margin-bottom: 8px; }
+.sub { margin: 4px 0 0; color: var(--dov); font-size: 17px; }
+.info { color: var(--dov); margin: 12px 0 0; }
+
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--rod); outline-offset: 2px; }
+
+/* Antal ord */
+.val { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.val button {
+  min-height: 52px; border-radius: 12px; border: 1.5px solid var(--linje);
+  background: var(--kort); color: var(--text); font-weight: 600;
+}
+.val button[aria-pressed="true"] { background: var(--rod); border-color: var(--rod); color: var(--rod-text); }
+.eget { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--dov); }
+.eget input { width: 120px; }
+
+input {
+  font: inherit; font-size: 20px; width: 100%; min-height: 52px; padding: 10px 14px;
+  border-radius: 12px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--text);
+}
+
+.primar, .sekundar {
+  display: block; width: 100%; min-height: 54px; border-radius: 14px; font-weight: 600; font-size: 18px;
+}
+.primar { background: var(--rod); color: var(--rod-text); border: 0; margin-top: 28px; }
+.primar:disabled { opacity: .4; }
+.sekundar { background: transparent; color: var(--text); border: 1.5px solid var(--linje); margin-top: 12px; }
+
+/* Rundan */
+.rad { display: flex; align-items: center; justify-content: space-between; }
+.lank { background: none; border: 0; color: var(--rod); padding: 10px 0; min-height: 44px; }
+.pos { color: var(--dov); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--linje); border-radius: 3px; overflow: hidden; margin: 6px 0 20px; }
+#barFyll { height: 100%; width: 0; background: var(--rod); transition: width .25s ease; }
+
+.kort {
+  background: var(--kort); border: 1px solid var(--linje); border-radius: 18px;
+  padding: 28px 20px 32px; text-align: center; margin-bottom: 20px;
+}
+.etikett { display: block; margin: 0 0 6px; font-size: 14px; color: var(--dov); }
+.ordet { margin: 0; font-size: clamp(30px, 9vw, 42px); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+
+.feedback { min-height: 28px; margin: 12px 0 0; font-weight: 600; }
+.feedback.ratt { color: var(--ratt); }
+.feedback.fel { color: var(--fel); }
+.feedback.tom { color: var(--dov); font-weight: 400; font-size: 15px; }
+input.ratt { border-color: var(--ratt); background: var(--ratt-bg); }
+input.fel { border-color: var(--fel); background: var(--fel-bg); }
+#svarForm .primar { margin-top: 16px; }
+
+/* Resultat */
+.poang { font-size: 52px; font-weight: 700; line-height: 1.05; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.fellista { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linje); border-radius: 14px; background: var(--kort); }
+.fellista li { padding: 12px 16px; border-top: 1px solid var(--linje); }
+.fellista li:first-child { border-top: 0; }
+.fellista .sv { font-weight: 600; }
+.fellista .da { color: var(--ratt); font-weight: 600; }
+.fellista .du { display: block; font-size: 14px; color: var(--dov); }
+.knappar { margin-top: 8px; }

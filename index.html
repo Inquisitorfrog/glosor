@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c60c30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Glosor">
+  <title>Glosor</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- Startskärm -->
+    <section id="start" class="screen">
+      <header class="top">
+        <h1>Glosor</h1>
+        <p class="sub">Svenska → danska</p>
+      </header>
+
+      <p id="antalOrd" class="info"></p>
+
+      <h2>Hur många ord?</h2>
+      <div class="val" id="val">
+        <button type="button" data-n="5">5</button>
+        <button type="button" data-n="10" aria-pressed="true">10</button>
+        <button type="button" data-n="20">20</button>
+        <button type="button" data-n="all">Alla</button>
+      </div>
+      <label class="eget" for="eget">Eget antal
+        <input id="eget" type="number" inputmode="numeric" min="1" placeholder="t.ex. 15">
+      </label>
+
+      <button id="startKnapp" class="primar" type="button">Starta</button>
+    </section>
+
+    <!-- Rundan -->
+    <section id="runda" class="screen" hidden>
+      <div class="rad">
+        <button id="avbryt" class="lank" type="button">‹ Avbryt</button>
+        <span id="pos" class="pos"></span>
+      </div>
+      <div class="bar"><div id="barFyll"></div></div>
+
+      <div class="kort">
+        <p class="etikett">Svenska</p>
+        <p id="ordet" class="ordet"></p>
+      </div>
+
+      <form id="svarForm" autocomplete="off">
+        <label for="svar" class="etikett">Danska</label>
+        <input id="svar" type="text" lang="da" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="svarKnapp" class="primar" type="submit">Svara</button>
+      </form>
+    </section>
+
+    <!-- Resultat -->
+    <section id="resultat" class="screen" hidden>
+      <header class="top">
+        <p class="sub">Resultat</p>
+        <p id="poang" class="poang"></p>
+        <p id="resultatText" class="info"></p>
+      </header>
+
+      <div id="felBlock">
+        <h2>Ord du svarade fel på</h2>
+        <ul id="felLista" class="fellista"></ul>
+      </div>
+
+      <div class="knappar">
+        <button id="ovaKnapp" class="primar" type="button">Öva på felen</button>
+        <button id="nyKnapp" class="sekundar" type="button">Ny runda</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="ord.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
